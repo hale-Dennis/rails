@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Action Cable Test</title>
+</head>
+<body>
+<h1>Listening for new products... Check the console!</h1>
+
+<script type="module">
+    import * as ActionCable from "https://unpkg.com/@rails/actioncable@7/app/assets/javascripts/action_cable.js";
+
+    const cable = ActionCable.createConsumer('ws://localhost:3000/cable');
+
+    cable.subscriptions.create("ProductsChannel", {
+        connected() {
+            console.log("Connected to ProductsChannel!");
+        },
+
+        disconnected() {
+            console.log("Disconnected.");
+        },
+
+        received(data) {
+            console.log("New product received!");
+            console.log(data);
+            alert(`New Product Added: ${data.name}`);
+        }
+    });
+</script>
+</body>
+</html>
